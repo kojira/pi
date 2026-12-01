@@ -35,6 +35,12 @@ auditConfig:
     # config. The fix (11.0.1) is still inside the minimum release age window.
     # TODO: remove once minimatch is bumped to >=11.0.1 (on/after 2026-11-04 UTC).
     - GHSA-g3hv-75wg-m249
+    # cross-spawn <7.1.0: command injection when spawning batch files on Windows
+    # only. Pi calls cross-spawn only on win32 (src/utils/child-process.ts); both
+    # production hosts are macOS. 7.1.0 was published 2026-11-28 and is inside the
+    # minimum release age until 2026-12-05 18:49 UTC.
+    # TODO: bump cross-spawn to >=7.1.x and drop this on/after 2026-12-06.
+    - GHSA-ghv9-86vm-4v8m
 
 allowBuilds:
   '@google/genai': set this to true or false
