@@ -22,6 +22,7 @@ overrides:
   fast-uri: 3.1.9
   '@hono/node-server': 2.1.6
   node-forge: 1.4.3
+  ws: 8.23.0
 
 auditConfig:
   ignoreGhsas:
@@ -30,11 +31,6 @@ auditConfig:
     # zod ^3, where the 4.x patch does not apply; drop this once it ships a
     # zod 4 release.
     - GHSA-mrhx-c7xc-m3w5
-    # minimatch <11.0.1 (coding-agent): the vulnerable path needs
-    # optimizationLevel >= 2, which is never set; patterns come from local user
-    # config. The fix (11.0.1) is still inside the minimum release age window.
-    # TODO: remove once minimatch is bumped to >=11.0.1 (on/after 2026-11-04 UTC).
-    - GHSA-g3hv-75wg-m249
     # cross-spawn <7.1.0: command injection when spawning batch files on Windows
     # only. Pi calls cross-spawn only on win32 (src/utils/child-process.ts); both
     # production hosts are macOS. 7.1.0 was published 2026-11-28 and is inside the
