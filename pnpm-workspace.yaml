@@ -31,14 +31,15 @@ auditConfig:
     # zod ^3, where the 4.x patch does not apply; drop this once it ships a
     # zod 4 release.
     - GHSA-mrhx-c7xc-m3w5
-    # cross-spawn <7.1.0: command injection when spawning batch files and argument
-    # injection via backslashes before a double quote, both on Windows only. Pi
-    # calls cross-spawn only on win32 (src/utils/child-process.ts); both
-    # production hosts are macOS. 7.1.0 was published 2026-11-28 and is inside the
-    # minimum release age until 2026-12-05 18:49 UTC.
-    # TODO: bump cross-spawn to >=7.1.x and drop this on/after 2026-12-06.
+    # cross-spawn <7.1.1: Windows-only command/argument injection (batch files,
+    # backslashes before a double quote, non-plain command names). Pi calls
+    # cross-spawn only on win32 (src/utils/child-process.ts); both production
+    # hosts are macOS. The fixes (7.1.0/7.1.1, 2026-11-28) are inside the minimum
+    # release age until 2026-12-05 23:10 UTC.
+    # TODO: bump cross-spawn to >=7.1.1 and drop these on/after 2026-12-06.
     - GHSA-ghv9-86vm-4v8m
     - GHSA-m6qr-m48x-3xhh
+    - GHSA-w3gc-668g-rf8f
 
 allowBuilds:
   '@google/genai': set this to true or false
