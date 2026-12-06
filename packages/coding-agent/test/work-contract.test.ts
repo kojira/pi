@@ -1,5 +1,3 @@
-import type { AssistantMessage } from "@earendil-works/pi-ai";
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
 import { describe, expect, it } from "vitest";
 import { type FinishWorkInput, WorkContract, type WorkContractRecord } from "../src/core/work-contract.ts";
 
@@ -69,16 +67,6 @@ describe("explicit work contract", () => {
 		expect(restored.state?.status).toBe("suspended");
 		expect(records).toHaveLength(1);
 		expect(() => restored.finish(decision)).toThrow("No active work contract");
-	});
-
-	it.each(["finish_work", "wait_for_user"])("rejects a mixed %s batch before any tool executes", (name) => {
-		const contract = new WorkContract(() => {});
-		const args = name === "finish_work" ? decision : { question: "Which account should I use?" };
-		const message = fauxAssistantMessage([
-			fauxToolCall("write", { path: "file", content: "change" }),
-			fauxToolCall(name, args),
-		]) as AssistantMessage;
-		expect(() => contract.validateBatch(message)).toThrow("only tool call");
 	});
 
 	it("records waiting before later input resumes the same work", () => {

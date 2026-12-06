@@ -1,4 +1,4 @@
-import type { Agent, AgentEvent, BeforeToolCallContext, BeforeToolCallResult } from "@earendil-works/pi-agent-core";
+import type { AfterToolCallContext, AfterToolCallResult, Agent, AgentEvent } from "@earendil-works/pi-agent-core";
 import { type Context, createAssistantMessageEventStream } from "@earendil-works/pi-ai";
 import { Check } from "typebox/value";
 import { defineTool, type ToolDefinition } from "./extensions/types.ts";
@@ -162,18 +162,16 @@ export class WorkContractRuntime {
 		this.contract.restore(entry?.type === "custom" ? restoreRecord(entry.data) : undefined);
 	}
 
-	beforeToolCall(context: BeforeToolCallContext): BeforeToolCallResult | undefined {
-		try {
-			this.contract.validateBatch(context.assistantMessage);
-		} catch (error) {
-			return {
-				block: true,
-				reason: error instanceof Error ? error.message : String(error),
-				terminate: true,
-				park: true,
-			};
-		}
-		return undefined;
+	/**
+	 * finish_work / wait_for_user may share a batch with other tools. The other tools run, and the
+	 * successful decision still ends the run after the batch, as if it had been called alone.
+	 */
+	afterToolCall(context: AfterToolCallContext): AfterToolCallResult | undefined {
+		const decided = context.assistantMessage.content.some(
+			(block) => block.type === "toolCall" && (block.name === "finish_work" || block.name === "wait_for_user"),
+		);
+		if (!decided || context.result.terminate === true) return undefined;
+		return { terminate: true };
 	}
 
 	onEvent(event: AgentEvent): void {

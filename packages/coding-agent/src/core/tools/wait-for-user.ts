@@ -9,7 +9,7 @@ export function createWaitForUserToolDefinition(
 		name: "wait_for_user",
 		label: "Wait for User",
 		description:
-			"Ask the user one question and pause the active work checkpoint without starting another inference. Supply the complete question. Call this alone, without accompanying assistant text or other tools.",
+			"Ask the user one question and pause the active work checkpoint without starting another inference. Supply the complete question. Call this without accompanying assistant text.",
 		errorBehavior: "park",
 		promptSnippet: "Ask one question and pause work until the user replies",
 		promptGuidelines: [

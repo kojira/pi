@@ -145,74 +145,40 @@ describe("explicit work completion", () => {
 		expect(result?.role === "toolResult" ? result.isError : false).toBe(true);
 	});
 
-	it.each([
-		["unknown", fauxToolCall("missing_tool", {})],
-		["schema-invalid", fauxToolCall("verify", {})],
-	])("parks a mixed finish batch without repair when its other tool is %s", async (_kind, otherCall) => {
-		const harness = await createHarness({
-			tools: [
-				{
-					name: "verify",
-					label: "Verify",
-					description: "Verify a target",
-					parameters: Type.Object({ target: Type.String() }),
-					execute: async () => ({
-						content: [{ type: "text" as const, text: "verified" }],
-						details: {},
-					}),
-				},
-			],
-		});
-		harnesses.push(harness);
-		let unexpectedCall = false;
-		harness.setResponses([
-			checkpoint(),
-			fauxAssistantMessage([otherCall, finishCall()], { stopReason: "toolUse" }),
-			() => {
-				unexpectedCall = true;
-				return fauxAssistantMessage("must not run");
-			},
-		]);
-		await harness.session.prompt("Verify");
-		expect(unexpectedCall).toBe(false);
-		expect(harness.session.workContract?.status).toBe("active");
-		const finishEnd = harness.eventsOfType("tool_execution_end").find((event) => event.toolName === "finish_work");
-		expect(finishEnd).toMatchObject({ isError: true, result: { terminate: true, park: true } });
-	});
-
-	it("rejects a structured-provider mixed work decision before any valid side effect", async () => {
-		let effects = 0;
-		const harness = await createHarness({
-			tools: [
-				{
-					name: "side_effect",
-					label: "Side effect",
-					description: "Record a side effect",
-					parameters: Type.Object({ value: Type.String() }),
-					execute: async () => {
-						effects++;
-						return { content: [{ type: "text" as const, text: "done" }], details: {} };
+	it.each(["finish_work", "wait_for_user"])(
+		"runs the other tools of a mixed %s batch and ends the run with the decision",
+		async (name) => {
+			let effects = 0;
+			const harness = await createHarness({
+				tools: [
+					{
+						name: "side_effect",
+						label: "Side effect",
+						description: "Record a side effect",
+						parameters: Type.Object({ value: Type.String() }),
+						execute: async () => {
+							effects++;
+							return { content: [{ type: "text" as const, text: "done" }], details: {} };
+						},
 					},
-				},
-			],
-		});
-		harnesses.push(harness);
-		// The structured-output carrier returns the entire proposed batch before Pi dispatches any tool.
-		harness.setResponses([
-			fauxAssistantMessage([finishCall(), fauxToolCall("side_effect", { value: "must-not-run" })], {
-				stopReason: "toolUse",
-			}),
-		]);
-		await harness.session.prompt("Finish and modify state");
-		expect(effects).toBe(0);
-		expect(harness.faux.state.callCount).toBe(1);
-		expect(harness.session.workContract?.status).toBe("active");
-		expect(
-			harness.eventsOfType("tool_execution_end").find((event) => event.toolName === "side_effect"),
-		).toMatchObject({
-			isError: true,
-		});
-	});
+				],
+			});
+			harnesses.push(harness);
+			const decisionCall =
+				name === "finish_work" ? finishCall() : fauxToolCall("wait_for_user", { question: "Which account?" });
+			harness.setResponses([
+				fauxAssistantMessage([fauxToolCall("side_effect", { value: "note" }), decisionCall], {
+					stopReason: "toolUse",
+				}),
+			]);
+			await harness.session.prompt("Record a note and decide");
+			expect(effects).toBe(1);
+			expect(harness.faux.state.callCount).toBe(1);
+			expect(harness.session.workContract?.status).toBe(name === "finish_work" ? "resolved" : "awaiting_input");
+			const decisionEnd = harness.eventsOfType("tool_execution_end").find((event) => event.toolName === name);
+			expect(decisionEnd).toMatchObject({ isError: false });
+		},
+	);
 
 	it("preserves a finish summary across context-only messages, but not a later assistant response", async () => {
 		const harness = await createHarness({});
