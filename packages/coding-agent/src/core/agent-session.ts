@@ -588,8 +588,6 @@ export class AgentSession {
 	 */
 	private _installAgentToolHooks(): void {
 		this.agent.beforeToolCall = async (context) => {
-			const blocked = this._workContractRuntime.beforeToolCall(context);
-			if (blocked) return blocked;
 			const { toolCall, args } = context;
 			const runner = this._extensionRunner;
 			if (!runner.hasHandlers("tool_call")) {
@@ -611,7 +609,9 @@ export class AgentSession {
 			}
 		};
 
-		this.agent.afterToolCall = async ({ toolCall, args, result, isError }) => {
+		this.agent.afterToolCall = async (context) => {
+			const { toolCall, args, result, isError } = context;
+			const workResult = this._workContractRuntime.afterToolCall(context);
 			const runner = this._extensionRunner;
 			const hookResult = runner.hasHandlers("tool_result")
 				? await runner.emitToolResult({
@@ -633,7 +633,7 @@ export class AgentSession {
 			});
 
 			if (!hookResult && normalizedContent === content) {
-				return undefined;
+				return workResult;
 			}
 
 			return {
@@ -641,6 +641,7 @@ export class AgentSession {
 				details: hookResult?.details,
 				isError: hookResult?.isError ?? isError,
 				usage: hookResult?.usage,
+				...workResult,
 			};
 		};
 	}

@@ -9,7 +9,7 @@ export function createFinishWorkToolDefinition(
 		name: "finish_work",
 		label: "Finish Work",
 		description:
-			"Explicitly finish the active work checkpoint as completed, cancelled, waiting, or blocked. Supply the reason and final summary for the user. Call this alone, without other tools in the same response.",
+			"Explicitly finish the active work checkpoint as completed, cancelled, waiting, or blocked. Supply the reason and final summary for the user.",
 		errorBehavior: "park",
 		promptSnippet: "Resolve an active work checkpoint with an explicit decision and final summary",
 		promptGuidelines: [

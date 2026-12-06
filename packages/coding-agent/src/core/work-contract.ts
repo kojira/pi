@@ -1,4 +1,3 @@
-import type { AssistantMessage } from "@earendil-works/pi-ai";
 import { type Static, Type } from "typebox";
 
 const workOutcomeSchema = Type.Union([
@@ -71,15 +70,6 @@ export class WorkContract {
 	begin(nextAction: string): void {
 		if (!nextAction.trim()) throw new Error("A next action is required");
 		this.transition({ status: "active", nextAction });
-	}
-
-	/** Check the entire batch before a terminal or waiting decision can run alongside another tool. */
-	validateBatch(message: AssistantMessage): void {
-		const calls = message.content.filter((block) => block.type === "toolCall");
-		const workDecision = calls.find((call) => call.name === "finish_work" || call.name === "wait_for_user");
-		if (workDecision && calls.length !== 1) {
-			throw new Error(`${workDecision.name} must be the only tool call in its batch`);
-		}
 	}
 
 	waitForUser(input: WaitForUserInput): WaitForUserDecision {
