@@ -603,13 +603,17 @@ function supportsOpenAiXhigh(modelId: string): boolean {
 		modelId.includes("gpt-5.5") ||
 		modelId.includes("gpt-5.6") ||
 		modelId.includes("gpt-6-astra") ||
-		modelId.includes("gpt-6.2")
+		modelId.includes("gpt-6.2") ||
+		modelId.includes("gpt-6.3")
 	);
 }
 
 function supportsOpenAiMax(model: Model<Api>): boolean {
 	return (
-		(model.id.includes("gpt-5.6") || model.id.includes("gpt-6-astra") || model.id.includes("gpt-6.2")) &&
+		(model.id.includes("gpt-5.6") ||
+			model.id.includes("gpt-6-astra") ||
+			model.id.includes("gpt-6.2") ||
+			model.id.includes("gpt-6.3")) &&
 		(model.api === "openai-responses" ||
 			model.api === "azure-openai-responses" ||
 			model.api === "openai-codex-responses" ||
