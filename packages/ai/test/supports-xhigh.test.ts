@@ -61,6 +61,7 @@ describe("getSupportedThinkingLevels", () => {
 		"gpt-6-astra",
 		"gpt-6.2-astra",
 		"gpt-6.2-sol",
+		"gpt-6.3-astra",
 	] as const)("includes xhigh for openai-codex %s models", (modelId) => {
 		const model = getModel("openai-codex", modelId);
 		expect(model).toBeDefined();

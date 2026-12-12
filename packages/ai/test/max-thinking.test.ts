@@ -67,7 +67,7 @@ describe("max thinking level", () => {
 		expect(clampThinkingLevel(model, "xhigh")).toBe("max");
 	});
 
-	it.each(["gpt-5.6-sol", "gpt-6-astra", "gpt-6.2-astra", "gpt-6.2-sol"] as const)(
+	it.each(["gpt-5.6-sol", "gpt-6-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.3-astra"] as const)(
 		"sends max to the Codex Responses API for %s",
 		async (modelId) => {
 			const model = getModel("openai-codex", modelId)!;
