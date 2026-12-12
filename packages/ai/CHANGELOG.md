@@ -5,6 +5,7 @@
 ### Added
 
 - Added GPT-6.2 Astra and GPT-6.2 Sol for OpenAI API keys and OpenAI Codex subscriptions.
+- Added GPT-6.3 Astra for OpenAI API keys and OpenAI Codex subscriptions.
 
 ### Fixed
 

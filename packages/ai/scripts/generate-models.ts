@@ -412,6 +412,7 @@ const OPENAI_TOOL_SEARCH_MODEL_IDS = new Set([
 	"gpt-5.6-luna",
 	"gpt-6-astra",
 	"gpt-6.2-astra",
+	"gpt-6.3-astra",
 	"gpt-6.2-sol",
 ]);
 // Public OpenAI documents additional_tools for applications that load tools
@@ -425,6 +426,7 @@ const OPENAI_CODEX_ADDITIONAL_TOOLS_MODEL_IDS = new Set([
 	"gpt-5.6-luna",
 	"gpt-6-astra",
 	"gpt-6.2-astra",
+	"gpt-6.3-astra",
 	"gpt-6.2-sol",
 ]);
 const OPENAI_LONG_CONTEXT_INPUT_THRESHOLD = 272000;
@@ -436,6 +438,7 @@ const OPENAI_SHORT_CONTEXT_CAPPED_MODEL_IDS = new Set([
 	"gpt-5.6-luna",
 	"gpt-6-astra",
 	"gpt-6.2-astra",
+	"gpt-6.3-astra",
 	"gpt-6.2-sol",
 ]);
 const OPENAI_LONG_CONTEXT_PRICING_MODEL_IDS = new Set([
@@ -448,6 +451,7 @@ const OPENAI_LONG_CONTEXT_PRICING_MODEL_IDS = new Set([
 	"gpt-5.6-luna",
 	"gpt-6-astra",
 	"gpt-6.2-astra",
+	"gpt-6.3-astra",
 	"gpt-6.2-sol",
 ]);
 
@@ -942,7 +946,7 @@ function applyThinkingLevelMetadata(model: Model<any>): void {
 		mergeThinkingLevelMap(model, { off: null });
 	}
 	if (
-		(model.id === "gpt-6-astra" || model.id === "gpt-6.2-astra" || model.id === "gpt-6.2-sol") &&
+		(model.id === "gpt-6-astra" || model.id === "gpt-6.2-astra" || model.id === "gpt-6.3-astra" || model.id === "gpt-6.2-sol") &&
 		(model.api === "openai-responses" ||
 			model.api === "azure-openai-responses" ||
 			model.api === "openai-codex-responses")
@@ -2579,6 +2583,18 @@ async function generateModels() {
 	// Add missing gpt models
 	const missingOpenAiModels: Model<"openai-responses">[] = [
 		{
+			id: "gpt-6.3-astra",
+			name: "GPT-6.3 Astra",
+			api: "openai-responses",
+			baseUrl: "https://api.openai.com/v1",
+			provider: "openai",
+			reasoning: true,
+			input: ["text", "image"],
+			cost: withOpenAiLongContextPricing({ input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 }),
+			contextWindow: OPENAI_LONG_CONTEXT_INPUT_THRESHOLD,
+			maxTokens: 128000,
+		},
+		{
 			id: "gpt-6.2-astra",
 			name: "GPT-6.2 Astra",
 			api: "openai-responses",
@@ -2826,6 +2842,18 @@ async function generateModels() {
 	const CODEX_SPARK_CONTEXT = 128000;
 	const CODEX_MAX_TOKENS = 128000;
 	const codexModels: Model<"openai-codex-responses">[] = [
+		{
+			id: "gpt-6.3-astra",
+			name: "GPT-6.3 Astra",
+			api: "openai-codex-responses",
+			provider: "openai-codex",
+			baseUrl: CODEX_BASE_URL,
+			reasoning: true,
+			input: ["text", "image"],
+			cost: withOpenAiLongContextPricing({ input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 }),
+			contextWindow: CODEX_CONTEXT,
+			maxTokens: CODEX_MAX_TOKENS,
+		},
 		{
 			id: "gpt-6.2-astra",
 			name: "GPT-6.2 Astra",
