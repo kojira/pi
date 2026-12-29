@@ -23,6 +23,8 @@ overrides:
   '@hono/node-server': 2.1.6
   node-forge: 1.4.3
   ws: 8.23.0
+  'cross-spawn@>=6.0.0 <6.0.10': 6.0.10
+  'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
 
 auditConfig:
   ignoreGhsas:
@@ -31,15 +33,6 @@ auditConfig:
     # zod ^3, where the 4.x patch does not apply; drop this once it ships a
     # zod 4 release.
     - GHSA-mrhx-c7xc-m3w5
-    # cross-spawn <7.1.1: Windows-only command/argument injection (batch files,
-    # backslashes before a double quote, non-plain command names). Pi calls
-    # cross-spawn only on win32 (src/utils/child-process.ts); both production
-    # hosts are macOS. The fixes (7.1.0/7.1.1, 2026-11-28) are inside the minimum
-    # release age until 2026-12-05 23:10 UTC.
-    # TODO: bump cross-spawn to >=7.1.1 and drop these on/after 2026-12-06.
-    - GHSA-ghv9-86vm-4v8m
-    - GHSA-m6qr-m48x-3xhh
-    - GHSA-w3gc-668g-rf8f
     # node-forge <1.5.0: only reached through the gondolin example extension; it is
     # not part of the installed Pi. The fix (1.5.0, 2026-12-27) is inside the minimum
     # release age until 2027-01-03 18:29 UTC.
