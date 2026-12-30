@@ -41,7 +41,7 @@ The extension mounts the host cwd at `/workspace` in the VM and overrides `read`
 User `!` commands are routed into the VM, as well.
 File changes under `/workspace` write through to the host.
 
-Requirements: Node.js >= 23.6.0 for `@earendil-works/gondolin`, plus QEMU (requires installation through your package manager).
+Requirements: Node.js >= 22.19.0 for `@earendil-works/gondolin`, plus QEMU (requires installation through your package manager) unless Gondolin uses its bundled krun runner, the default on Apple silicon and on Linux x86_64 with `/dev/kvm`.
 
 ## Plain Docker
 

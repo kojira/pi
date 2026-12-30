@@ -21,7 +21,6 @@ overrides:
   ip-address: 10.7.4
   fast-uri: 3.1.9
   '@hono/node-server': 2.1.6
-  node-forge: 1.4.3
   ws: 8.23.0
   'cross-spawn@>=6.0.0 <6.0.10': 6.0.10
   'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
@@ -33,19 +32,9 @@ auditConfig:
     # zod ^3, where the 4.x patch does not apply; drop this once it ships a
     # zod 4 release.
     - GHSA-mrhx-c7xc-m3w5
-    # node-forge <1.5.0: only reached through the gondolin example extension; it is
-    # not part of the installed Pi. The fix (1.5.0, 2026-12-27) is inside the minimum
-    # release age until 2027-01-03 18:29 UTC.
-    # TODO: bump the node-forge override to 1.5.0 and drop these on/after 2027-01-04.
-    - GHSA-9qhm-wq3j-j774
-    - GHSA-q5xr-2c22-5qfr
-    - GHSA-v27q-xm59-5w47
-    - GHSA-j9p8-jr9h-jf4f
 
 allowBuilds:
   '@google/genai': set this to true or false
   canvas: set this to true or false
-  cpu-features: set this to true or false
   esbuild: set this to true or false
   protobufjs: set this to true or false
-  ssh2: set this to true or false

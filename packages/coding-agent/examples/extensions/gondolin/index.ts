@@ -15,8 +15,9 @@
  *   pi -e /path/to/pi/packages/coding-agent/examples/extensions/gondolin
  *
  * Requirements:
- *   - Node.js >= 23.6.0 for @earendil-works/gondolin
- *   - QEMU installed (for example, `brew install qemu` on macOS)
+ *   - Node.js >= 22.19.0 for @earendil-works/gondolin
+ *   - QEMU, unless Gondolin uses its bundled krun runner (the default on Apple
+ *     silicon and on Linux x86_64 with /dev/kvm)
  */
 
 import path from "node:path";
