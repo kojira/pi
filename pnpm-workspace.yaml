@@ -7,6 +7,10 @@ packages:
   - 'packages/coding-agent/examples/extensions/sandbox'
   - 'packages/coding-agent/examples/extensions/gondolin'
 
+# Supply-chain safety: only accept versions published at least 7 days ago (minutes).
+# pnpm 11 does not read this from .npmrc.
+minimumReleaseAge: 10080
+
 linkWorkspacePackages: true
 preferWorkspacePackages: true
 
