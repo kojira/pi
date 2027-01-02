@@ -102,7 +102,7 @@ The archive includes release model data and native prebuilds. `--offline-model-d
 We treat package dependency changes as reviewed code changes.
 
 - Direct external dependencies are pinned to exact versions. Internal workspace packages remain version-ranged and are linked by pnpm in the workspace.
-- `.npmrc` sets `save-exact=true` and `minimum-release-age=10080` to avoid dependency releases from the last week during pnpm resolution.
+- `.npmrc` sets `save-exact=true`. `pnpm-workspace.yaml` sets `minimumReleaseAge: 10080` to avoid dependency releases from the last week; pnpm 11 does not read that setting from `.npmrc`.
 - `pnpm-lock.yaml` is the development dependency ground truth. `package-lock.json` remains an npm artifact source for published shrinkwrap and installer locks.
 - `pnpm run check` verifies pinned direct deps, native TypeScript import compatibility, and the generated coding-agent shrinkwrap.
 - The published CLI package includes `packages/coding-agent/npm-shrinkwrap.json`, generated from the npm artifact lockfile, to pin transitive deps for npm users.
