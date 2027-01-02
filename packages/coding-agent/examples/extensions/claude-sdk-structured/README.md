@@ -6,7 +6,7 @@ Install this example's pinned dependency with pnpm 11.14.0 (also pinned in this 
 
 ```sh
 cd packages/coding-agent/examples/extensions/claude-sdk-structured
-pnpm install --ignore-workspace --frozen-lockfile --ignore-scripts
+pnpm install --ignore-workspace --config.minimumReleaseAge=10080 --frozen-lockfile --ignore-scripts
 cd ../../../../..
 pi -e ./packages/coding-agent/examples/extensions/claude-sdk-structured/index.ts
 ```

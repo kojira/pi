@@ -40,7 +40,7 @@ jobs:
         working-directory: packages/coding-agent/examples/extensions/claude-sdk-structured
         run: |
           test "$(pnpm --version)" = "11.14.0"
-          pnpm install --ignore-workspace --frozen-lockfile --ignore-scripts
+          pnpm install --ignore-workspace --config.minimumReleaseAge=10080 --frozen-lockfile --ignore-scripts
 
       - name: Build
         run: pnpm run build

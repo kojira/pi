@@ -54,9 +54,9 @@ export function installCodingAgentConsumer(directory, tarballs, packageManager =
 	};
 	writeFileSync(join(directory, "package.json"), `${JSON.stringify(manifest, null, "\t")}\n`);
 	if (packageManager === "pnpm") {
-		// pnpm 11 reads overrides from the workspace manifest, not package.json.
+		// pnpm 11 reads overrides and the 7-day release age from the workspace manifest.
 		writeFileSync(join(directory, "pnpm-workspace.yaml"),
-			`packages: []\noverrides:\n${Object.entries(overrides).map(([name, path]) => `  ${JSON.stringify(name)}: ${JSON.stringify(path)}`).join("\n")}\n`);
+			`packages: []\nminimumReleaseAge: 10080\noverrides:\n${Object.entries(overrides).map(([name, path]) => `  ${JSON.stringify(name)}: ${JSON.stringify(path)}`).join("\n")}\n`);
 		writeFileSync(join(directory, ".npmrc"), readFileSync(new URL("../.npmrc", import.meta.url), "utf8"));
 	}
 	const installArgs = packageManager === "bun" ? ["--production"] : ["--prod", "--no-verify-store-integrity"];
