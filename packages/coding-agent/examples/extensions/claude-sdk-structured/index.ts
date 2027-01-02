@@ -97,7 +97,7 @@ export function parseSdkToolProposal(
 	return { name, args: args as Record<string, unknown> };
 }
 
-type SdkInput = Extract<SDKUserMessage["message"], { role: "user" }>["content"];
+type SdkInput = (SDKUserMessage["message"] & { role: "user" })["content"];
 
 /** A Gateway-managed channel session supplies the target; never infer it from model prose. */
 export function discordAttachmentHint(sessionFile: string | undefined): string | undefined {
